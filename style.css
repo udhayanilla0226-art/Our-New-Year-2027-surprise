@@ -68,3 +68,42 @@ footer p { color:#806d91; }
 @keyframes fadeUp { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:translateY(0); } }
 @media (min-width:760px) { .unlock-form { flex-direction:row; } .unlock-form input { flex:1; } .polaroid img { height:330px; } }
 @media (max-width:600px) { .section { padding:60px 17px; } .letter-copy { font-size:16px; } .memory-timeline { padding-left:14px; } .scroll-hint { bottom:18px; } }
+
+/* FIX: Display complete memory photos */
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+}
+
+.polaroid {
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center;
+  background: #f7efff;
+}
+
+/* Mobile photo display */
+@media (max-width: 600px) {
+  .polaroid {
+    width: 95%;
+  }
+
+  .polaroid img {
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+}
