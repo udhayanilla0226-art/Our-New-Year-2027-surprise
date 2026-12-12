@@ -69,20 +69,126 @@ footer p { color:#806d91; }
 @media (min-width:760px) { .unlock-form { flex-direction:row; } .unlock-form input { flex:1; } .polaroid img { height:330px; } }
 @media (max-width:600px) { .section { padding:60px 17px; } .letter-copy { font-size:16px; } .memory-timeline { padding-left:14px; } .scroll-hint { bottom:18px; } }
 
-/* FIX: Display complete memory photos */
+/* =================================
+   NEW YEAR REVEAL - FINAL FIX
+================================= */
+
+.reveal {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    #fffaff 0%,
+    #f7e6fb 55%,
+    #f9ddeb 100%
+  );
+}
+
+.heart-fireworks {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+
+  font-size: clamp(180px, 35vw, 330px);
+  line-height: 1;
+  color: #e9a9d055;
+
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  text-shadow:
+    0 0 20px #e9a9d0,
+    0 0 55px #c9b5f3;
+
+  pointer-events: none;
+  user-select: none;
+  animation: heartGlow 3s ease-in-out infinite;
+}
+
+.reveal > :not(.heart-fireworks) {
+  position: relative;
+  z-index: 1;
+}
+
+.reveal .script {
+  margin-top: 0;
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 1.2;
+}
+
+.reveal .mama {
+  font-size: clamp(48px, 10vw, 82px);
+  margin: 12px 0 20px;
+  line-height: 1.15;
+}
+
+.reveal .intro {
+  max-width: 650px;
+  margin: 12px auto;
+  padding: 0 10px;
+}
+
+.reveal .countdown-card {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 90%);
+  margin: 30px auto;
+}
+
+.reveal .scroll-hint {
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+}
+
+@keyframes heartGlow {
+  0%, 100% {
+    opacity: .35;
+    scale: .95;
+  }
+
+  50% {
+    opacity: .8;
+    scale: 1.05;
+  }
+}
+
+
+/* =================================
+   MEMORY GALLERY - PHOTO FIX
+================================= */
+
+.memory-timeline {
+  max-width: 850px;
+  margin: 38px auto 0;
+}
 
 .gallery {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 35px;
+  gap: 38px;
+  width: 100%;
 }
 
 .polaroid {
-  width: 100%;
-  max-width: 600px;
-  box-sizing: border-box;
+  width: min(100%, 600px);
+  margin: 0;
+  padding: 12px 12px 20px;
+
+  background: #fffaff;
+  border: 1px solid #f2e4f4;
+  border-radius: 10px;
+
+  box-shadow: 0 12px 35px #8d74a322;
+
   overflow: hidden;
+  height: auto;
 }
 
 .polaroid img {
@@ -90,20 +196,93 @@ footer p { color:#806d91; }
   width: 100%;
   height: auto !important;
   max-height: none !important;
+
   object-fit: contain !important;
   object-position: center;
+
   background: #f7efff;
+  border-radius: 5px;
 }
 
-/* Mobile photo display */
+.polaroid figcaption {
+  padding: 15px 5px 0;
+  color: #6a5872;
+  font-size: clamp(15px, 3vw, 19px);
+  font-style: italic;
+  text-align: center;
+}
+
+.polaroid:hover {
+  transform: translateY(-4px) rotate(0deg);
+}
+
+.polaroid.tilt {
+  transform: rotate(1deg);
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
 @media (max-width: 600px) {
+
+  .screen {
+    padding: 30px 16px;
+  }
+
+  .reveal {
+    min-height: 100svh;
+  }
+
+  .heart-fireworks {
+    top: 20%;
+    font-size: 210px;
+  }
+
+  .reveal .script {
+    font-size: 43px;
+  }
+
+  .reveal .mama {
+    font-size: 55px;
+  }
+
+  .reveal .intro {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .reveal .countdown-card {
+    padding: 18px 12px;
+  }
+
+  .countdown {
+    font-size: 21px;
+    letter-spacing: 1px;
+  }
+
+  .gallery {
+    gap: 30px;
+  }
+
   .polaroid {
     width: 95%;
+    padding: 10px 10px 17px;
   }
 
   .polaroid img {
-    width: 100%;
     height: auto !important;
     object-fit: contain !important;
   }
+
+  .memory-timeline {
+    padding-left: 12px;
+  }
+
+  .scroll-hint {
+    bottom: 18px;
+    font-size: 13px;
+  }
 }
+
